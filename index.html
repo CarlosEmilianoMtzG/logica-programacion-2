@@ -5,15 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conversor de temperatura</title>
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
-    <h1>Conversor de Temperatura (°C a °F y K)</h1>
-    <p>Por favor, abre la **Consola del Navegador** (F12) para ver los mensajes de la consola y
-        la validación de errores. El programa solicitará la temperatura en grados Celsius al cargar la página.</p>
-
-
-        <script src="./js/main.js"></script>
+<h1>Conversor de Temperatura</h1>
+    <p>Ingrese °C:</p>
+    
+    <input type="number" id="celsiusInput" placeholder="Temperatura en Celsius">
+    
+    <button onclick="convertirTemperaturas()">Convertir</button>
+    <p id="output">
+        Esperando entrada...
+    </p>
+    <script src="./js/main.js"></script>
 </body>
 
 </html>

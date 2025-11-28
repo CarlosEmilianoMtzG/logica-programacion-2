@@ -1,40 +1,53 @@
-function convertirTemperaturas() {
-    let celsius;
-    let entrada;
 
-    do {
-        entrada = prompt("Ingrese los grados celsius (°C):");
+        let celsiusInput;
+        let outputP;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Asignamos los elementos una vez que la página está cargada.
+            celsiusInput = document.getElementById('celsiusInput');
+            outputP = document.getElementById('output');
+            
+            // Permite la conversión al presionar 'Enter'
+            if (celsiusInput) {
+                celsiusInput.addEventListener('keypress', function(event) {
+                    if (event.key === 'Enter') {
+                        convertirTemperaturas();
+                    }
+                });
+            }
+        });
+
         
-        if (entrada === null) {
-            console.log("Agrega un número válido.");
-            return; // Termina la función
-        }
-
-        // Convertir la entrada a número
-        celsius = Number(entrada);
-
-        // Validar es inválido si es NaN O la cadena está vacía (solo espacios o nada)
-        if (isNaN(celsius) || entrada.trim() === "") {
-            console.error(`ERROR: La entrada "${entrada}" no es un valor numérico válido. Intente de nuevo.`);
-        }
-        
-    } while (isNaN(celsius) || entrada.trim() === "");
-
+          //Función principal para convertir la temperatura y actualizar el DOM.
+          //Debe ser global para ser llamada por el atributo onclick del botón.
  
+        function convertirTemperaturas() {
+            // Comprobación de seguridad
+            if (!celsiusInput || !outputP) {
+                // Si esto se ejecuta, significa que los elementos no están listos. 
+                // Esto ayuda a depurar el problema.
+                console.error("Los elementos del DOM no están disponibles. Intente recargar.");
+                return;
+            }
 
-    const kelvin = celsius + 273.15;
+            const entrada = celsiusInput.value.trim();
+            const celsius = Number(entrada);
 
-    
-    const fahrenheit = (celsius * (9 / 5)) + 32;
-
-
-    console.log(`\n==============================================`);
-    console.log(`Conversión de ${celsius}°C`);
-    console.log(`==============================================`);
-    console.log(`Grados Kelvin (K): ${kelvin}`);
-    console.log(`Grados Fahrenheit (°F): ${fahrenheit}`);
-    console.log(`==============================================\n`);
-}
+            // Validación de la entrada
+            if (entrada === "" || isNaN(celsius)) {
+                outputP.className = 'error';
+                outputP.textContent = `ERROR: "${entrada}" no es un número válido.`;
+                return; // Termina la función si la entrada no es válida
+            }
 
 
-convertirTemperaturas();
+            const kelvin = celsius + 273.15;
+
+            const fahrenheit = (celsius * (9 / 5)) + 32;
+
+            outputP.className = ''; 
+            outputP.innerHTML = 
+                `<strong>${celsius} °C</strong> equivale a:<br>` +
+                `Kelvin (K): ${kelvin} K<br>` +
+                `Fahrenheit (°F): ${fahrenheit} °F`;
+        }
